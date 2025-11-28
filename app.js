@@ -1,4 +1,3 @@
-// Ждём, пока DOM полностью загрузится
 window.addEventListener("DOMContentLoaded", () => {
 
     const contractAddress = "0xa0F548A39471F7EB676CDEcf76DB3AED96356B30";
@@ -20,7 +19,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const connectButton = document.getElementById("connectButton");
 
-    // Подключаем контракт
+    // Contract
     async function connectContract() {
         if (signer) {
             contract = new ethers.Contract(contractAddress, contractABI, signer);
@@ -28,7 +27,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Функция игры
+    // Game
     window.play = async function(userChoice) {
         if (!contract) {
             alert("Connect wallet first!");
@@ -48,7 +47,7 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Подключаем кошелёк
+    // wallet
     connectButton.addEventListener("click", async () => {
         if (window.ethereum) {
             try {
